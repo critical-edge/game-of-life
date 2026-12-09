@@ -48,4 +48,9 @@ for i in range(0,32):
         else:
             grid[i][j] = " "
 
-print
+for i in range(32):
+    line= ""
+    for j in range(32):
+        line+= grid[i][j]
+    print(line)
+
