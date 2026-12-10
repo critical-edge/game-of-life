@@ -40,8 +40,9 @@ n = 0
 sample_list = []
 while n<409:
     (i,j) = (random.randint(0,31),random.randint(0,31))
-    sample_list.append((i,j))
-    n+=1
+    if (i,j) not in sample_list:
+        sample_list.append((i,j))
+        n+=1
 #displaying onto console using a listed 2D loop
 for i in range(0,32):
     for j in range(0,32):
@@ -59,6 +60,10 @@ for i in range(32):
 #checking algorithms
 for i in range(0,32):
     for j in range(0,32):
+        if grid[i][j]=="*":
+            alive = True
+        else:
+            alive = False
             count = 0
             for x in range(-1,2):
                 for y in range(-1,2):
@@ -68,6 +73,13 @@ for i in range(0,32):
                         else:
                             if grid[i+x][j+y]=="*":
                                 count+=1
-            print(count)
-
-
+            #updating the cell status
+            if alive and ((0<=count<=1) or (4<= count <=8)):
+                alive = False
+                grid[i][j] = " "
+            elif alive and 2<=count<=3:
+                pass
+            elif not alive and (count==3):
+                grid[i][j]= "*"
+            else:
+                pass
