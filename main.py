@@ -1,5 +1,6 @@
 import random
-
+seed = int(input("please enter the seed: (please use same seed for both files) "))
+random.seed(seed)
 
 grid= [
     ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",],
@@ -51,7 +52,8 @@ for i in range(0,32):
             grid[i][j] = True
         else:
             grid[i][j] = False
-while True:
+u=0
+while u!=4:
     for i in range(32):
         line= ""
         for j in range(32):
@@ -117,6 +119,7 @@ while True:
                     new_grid[i][j] = False
 
     grid = new_grid
+    u+=1
 
 
 
