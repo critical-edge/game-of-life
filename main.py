@@ -47,14 +47,17 @@ while n<409:
 for i in range(0,32):
     for j in range(0,32):
         if (i,j) in sample_list:
-            grid[i][j] = "*"
+            grid[i][j] = True
         else:
-            grid[i][j] = " "
+            grid[i][j] = False
 
 for i in range(32):
     line= ""
     for j in range(32):
-        line+= grid[i][j]
+        if grid[i][j]:
+            line+="*"
+        else:
+            line+=" "
     print(line)
 
 #checking algorithms
