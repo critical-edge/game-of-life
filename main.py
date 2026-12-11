@@ -121,8 +121,4 @@ while u!=4:
     grid = new_grid
     u+=1
 
-
-
-
-
-
+print(len(open("main.py", "rb").read()))
