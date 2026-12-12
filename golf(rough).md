@@ -28,3 +28,7 @@ Dead end: grid = [grid[i][j]=True for (i,j) in coordinates]
 - Bytes: 1,448 -> 1,381 (-67)
 - Why: due to the grid list already by default containing false this allowed me to remove an else statement that handled dead cells
 -Output: same
+
+
+## Log4: simplified the rule checking
+- Bytes: 1,381

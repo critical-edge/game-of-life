@@ -35,10 +35,7 @@ while u!=4:
                             else:
                                 if grid[i+x][j+y]:
                                     count+=1
-                if grid[i][j] and (2<=count<=3):
+                if grid[i][j] and (2<=count<=3) or (not grid[i][j] and count ==3):
                     new_grid[i][j] = True
-                elif not grid[i][j] and count ==3:
-                    new_grid[i][j] = True
-
     grid = new_grid
     u+=1
