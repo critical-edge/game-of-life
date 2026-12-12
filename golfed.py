@@ -16,13 +16,7 @@ for i in range(0,32):
 u=0
 while u!=4:
     for i in range(32):
-        line= ""
-        for j in range(32):
-            if grid[i][j]:
-                line+="*"
-            else:
-                line+=" "
-        print(line)
+        print("".join("*" if grid[i][j] else " " for j in range(32)))
     new_grid = [[False]*32 for _ in range(32)]
     for i in range(0,32):
         for j in range(0,32):
