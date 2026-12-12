@@ -26,16 +26,8 @@ while u!=4:
     new_grid = [[False]*32 for _ in range(32)]
     for i in range(0,32):
         for j in range(0,32):
-                count = 0
-                for x in range(-1,2):
-                    for y in range(-1,2):
-                        if 0 <= i + x < 32 and 0 <= j + y < 32:
-                            if (x,y) == (0,0):
-                                pass
-                            else:
-                                if grid[i+x][j+y]:
-                                    count+=1
-                if grid[i][j] and (2<=count<=3) or (not grid[i][j] and count ==3):
-                    new_grid[i][j] = True
+            count = sum(grid[i + x][j + y] for x in range(-1, 2) for y in range(-1, 2) if 0 <= i + x < 32 and 0 <= j + y < 32 and (x, y) != (0, 0))
+            if grid[i][j] and (2<=count<=3) or (not grid[i][j] and count ==3):
+                new_grid[i][j] = True
     grid = new_grid
     u+=1
