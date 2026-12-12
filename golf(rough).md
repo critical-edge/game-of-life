@@ -31,4 +31,5 @@ Dead end: grid = [grid[i][j]=True for (i,j) in coordinates]
 
 
 ## Log4: simplified the rule checking
-- Bytes: 1,381
+- Bytes: 1,381 -> 1,318 (-63)
+- Why: using an 'or' operation allowed me to get rid of another elseif statement
