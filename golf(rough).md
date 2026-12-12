@@ -50,3 +50,4 @@
 - Failed: a step of 2 gives only -1 and 1 for y, so the whole centre column of the 3x3 block was never checked. That dropped two real neighbours as well as the cell itself.
 - Caught by: comparing the output with the readable version.
 - Learned: a step in range skips values, so it can't be used to skip one offset. sum() over a generator replaced the nested loops instead.
+Log 5: 1318 -> 968 (-350). Output same. Fill in the rest tomorrow.
