@@ -39,7 +39,7 @@
 ## Log 5: rule tweaks and simplifying the neighbour count
 - Bytes: 1318 -> TBD (TBD)
 - Why: combined or removed redundant conditions in the rule check, and replaced the nested counting loops with sum() over a generator that has several for clauses.
-- Idea source: I used an LLM for research and found that sum() can take multiple for loops inside it. I rewrote it in my own form. [Add: checked the Python docs, if you did.]
+- Idea source: I used an LLM for research and found that sum() can take multiple for loops inside it. I rewrote it in my own form.
 - How the cell itself is excluded: ___
 - Output checked: TBD
 
