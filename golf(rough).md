@@ -82,3 +82,10 @@
 - **Why:** sample_list only stored coordinates that were then used to set the live cells. I now set each cell on the grid directly as its coordinates are generated, which removes the list and the loop that read it.
 - **Why it's safe:** the random draws happen in the same order as before, so the starting board is identical for the same seed.
 - **Output:** same
+
+## Log 10: for loop for the generations, extra spaces removed
+- **Bytes:** 746 -> 717 (-29)
+  - for loop in place of the while loop: 746 -> 738 (-8)
+  - extra spaces removed: 738 -> 717 (-21)
+- **Why:** a `for _ in range` loop removed the counter variable and its increment step. Removing spaces that don't change what the program does saves a byte each.
+- **Output:** same
