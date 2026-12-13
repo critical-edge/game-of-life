@@ -64,3 +64,8 @@
   - Self-exclusion: replaced `(x, y) != (0, 0)` with `x or y`, which is false only when both offsets are 0.
 - Idea source: both suggested by an LLM when I asked where bytes could be saved. I looked each up, understood it, and implemented it myself.
 - Output: same
+
+## Log 8: simplify the rule
+- Bytes: 922 -> 897 (-25)
+- Why: with 3 neighbours a cell is alive whether or not it was alive before. With 2 it keeps its current state. With anything else it is dead. So the cell's own state only matters in the 2-neighbour case, and the rule needs fewer conditions.
+- Output: same

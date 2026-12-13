@@ -21,7 +21,7 @@ while u!=4:
     for i in range(1,33):
         for j in range(1,33):
             count = sum(grid[i + x][j + y] for x in range(-1, 2) for y in range(-1, 2) if x or y)
-            if grid[i][j] and (2<=count<=3) or (not grid[i][j] and count ==3):
+            if grid[i][j] and count==2 or count == 3:
                 new_grid[i][j] = True
     grid = new_grid
     u+=1
