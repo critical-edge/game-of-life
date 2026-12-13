@@ -37,11 +37,11 @@
 - Output: same
 
 ## Log 5: rule tweaks and simplifying the neighbour count
-- Bytes: 1318 -> TBD (TBD)
+- Bytes: 1318 -> 1066 (-252)
 - Why: combined or removed redundant conditions in the rule check, and replaced the nested counting loops with sum() over a generator that has several for clauses.
 - Idea source: I used an LLM for research and found that sum() can take multiple for loops inside it. I rewrote it in my own form.
-- How the cell itself is excluded: ___
-- Output checked: TBD
+- How the cell itself is excluded: i used an if statement but put it inside the sum function
+- Output: same
 
 ### Dead end: skipping the cell itself with a range step
 - Tried: removing the check for the cell itself with
@@ -50,4 +50,17 @@
 - Failed: a step of 2 gives only -1 and 1 for y, so the whole centre column of the 3x3 block was never checked. That dropped two real neighbours as well as the cell itself.
 - Caught by: comparing the output with the readable version.
 - Learned: a step in range skips values, so it can't be used to skip one offset. sum() over a generator replaced the nested loops instead.
-Log 5: 1318 -> 968 (-350). Output same. Fill in the rest tomorrow.
+
+## Log 6: simplify the display loop
+- Bytes: 1066 -> 968 (-98)
+- Why: replaced the display loops with join() over a generator expression, which builds each row in one expression and removes the `line` variable.
+- Idea source: GeekforGeeks when i was looking for a sum() equivalent for strings
+- Output checked: same
+
+## Log 7: dead-cell padding, simpler self-exclusion
+- Bytes: 968 -> 922 (-46)
+- Why:
+  - Padding: surrounded the board with a border of cells that stay dead, so neighbour lookups never leave the grid and the bounds check is gone.
+  - Self-exclusion: replaced `(x, y) != (0, 0)` with `x or y`, which is false only when both offsets are 0.
+- Idea source: both suggested by an LLM when I asked where bytes could be saved. I looked each up, understood it, and implemented it myself.
+- Output: same
