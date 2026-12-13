@@ -66,19 +66,6 @@
 - Output: same
 
 ## Log 8: simplify the rule
-- **Bytes:** 922 -> 897 (-25)
-- **Why:** with 3 neighbours a cell is alive whether or not it was alive before. With 2 it keeps its current state. With anything else it is dead. So the cell's own state only matters in the 2-neighbour case, and the rule needs fewer conditions.
-
-| Neighbours | Next state |
-|------------|------------|
-| 3 | alive (whether it was alive or dead) |
-| 2 | same as its current state |
-| anything else | dead |
-
-- **Output:** same
-
-## Log 9: remove sample_list
-- **Bytes:** 897 -> 746 (-151)
-- **Why:** sample_list only stored coordinates that were then used to set the live cells. I now set each cell on the grid directly as its coordinates are generated, which removes the list and the loop that read it.
-- **Why it's safe:** the random draws happen in the same order as before, so the starting board is identical for the same seed.
-- **Output:** same
+- Bytes: 922 -> 897 (-25)
+- Why: with 3 neighbours a cell is alive whether or not it was alive before. With 2 it keeps its current state. With anything else it is dead. So the cell's own state only matters in the 2-neighbour case, and the rule needs fewer conditions.
+- Output: same
