@@ -94,3 +94,15 @@
 - **Bytes:** 717 -> 650 (-67)
 - **Why:** imported the random functions so the module name isn't repeated at each use, and shortened the variable names, which are used many times.
 - **Output:** same
+
+## Log 12: hard-coded the seed in both files, smaller indents
+- **Bytes:** 650 -> 495 (-155)
+- **Why:** the seed is now a fixed value in both files, so there is no input call or prompt text to pay for. Each indent level now costs one character instead of four.
+- **Cost:** to try another seed, edit the `seed(...)` value in both files. My senior confirmed hard-coding was fine.
+- **Output:** same
+
+## Log 13: ints for cells, tuple offsets
+- **Bytes:** 495 -> 473 (-22)
+- **Why:** replaced `False` and `True` with `0` and `1`. In Python `0` behaves like `False` and `1` like `True` (booleans are actually integers), so the cells still work in `if` tests, sums and subtraction, and the algorithm didn't change. Also replaced `range(-1,2)` with a literal tuple of the three offsets, which is shorter.
+- **Why not earlier:** in Log 2, `False` saved more bytes than `0` because of the else I could remove, and I didn't yet know `0` and `1` behave like booleans. With the later structure, the ints work and are shorter.
+- **Output:** same

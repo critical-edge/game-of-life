@@ -1,6 +1,5 @@
 import random
-seed = int(input("please enter the seed: (please use same seed for both files) "))
-random.seed(seed)
+random.seed(0)
 
 grid= [
     ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",],
