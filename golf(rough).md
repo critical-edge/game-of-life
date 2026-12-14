@@ -106,3 +106,13 @@
 - **Why:** replaced `False` and `True` with `0` and `1`. In Python `0` behaves like `False` and `1` like `True` (booleans are actually integers), so the cells still work in `if` tests, sums and subtraction, and the algorithm didn't change. Also replaced `range(-1,2)` with a literal tuple of the three offsets, which is shorter.
 - **Why not earlier:** in Log 2, `False` saved more bytes than `0` because of the else I could remove, and I didn't yet know `0` and `1` behave like booleans. With the later structure, the ints work and are shorter.
 - **Output:** same
+
+## Log 14: semicolons, one-line bodies and variable aliasing
+- **Bytes:** 473 -> 421 (-52)
+- **Why:**
+  - Semicolons let me put several simple statements on one line, and a loop or `if` body can sit on the same line as its header. That removes the newlines and the indentation of the lines I merged. Each semicolon costs one byte, but the newline and indent it replaces cost more.
+  - Variable aliasing: `range` became `r` and `randint` became `R`. This pays off when a function is called many times, because the short name saves characters on every use, and the cost is one assignment. It only breaks even once the name is used often enough.
+  - Renamed `count` to `c`, for the same reason.
+- **Idea source:** the code golfing documentation.
+- **Output:** same
+- **Cost** the golfed code is 1.3x faster
