@@ -8,7 +8,7 @@
  
 **Files:** `life_readable.py`, `life_golfed.py`, `check.py` (output comparison), [`log.md`](log.md) (the full golf log).
  
-**Please ignore `benchmark.py`.** It is a leftover and is not part of the submission.
+**Please ignore `benchmark_gol.py`.** It is an old timing script that used to work, back when the seed was read from `input()`. I tried to remove it from the repo but it didn't work, so it is still there. `check.py` does the timing now.
  
 ---
  
@@ -18,6 +18,8 @@
 |---|---|---|
 | Size | 9,060 bytes | **408 bytes** |
 | Lines | 121 | 13 |
+ 
+Sizes are as measured on Windows, with CRLF line endings. With plain LF line endings (as GitHub stores the files) they are 8,940 and 396 bytes.
  
 Both files print identical output for the same seed. I checked this by running both and comparing the results. The readable file is 9,060 bytes in its final form. The log starts at 9,191 because the early version still read the seed from `input()`; that statement was removed later, which is why the final readable file is smaller.
  
@@ -84,7 +86,7 @@ This version is not cost-effective, but every step is separate, which makes it e
  
 My main method was `check.py`, a script that runs the readable and golfed files and compares their outputs byte for byte. I ran it after every change, before measuring the size and writing the log entry, so a change that altered the output was caught straight away. While the seed was still read from `input()`, it compared several different seeds. After I hard-coded the seed (Log 12), it runs the same seed, alternating the two files over many runs to keep the timing fair, and reports the median time difference after 1,000 runs. `check.py` was written by an LLM, not by me. I ran it after every change and read its results.
  
-The runtime figures in the log (Logs 2 and 14) also came from `check.py`: the median time over repeated runs, including Python startup.
+The runtime figures in the log came from timing scripts that report the median time over repeated runs, including Python startup: first the old `benchmark_gol.py`, later `check.py`.
  
 ---
  
