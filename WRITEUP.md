@@ -22,27 +22,6 @@
 There is a small difference in the number of bytes shown in Windows and GitHub. This is mainly due to different ways line breaks are stored (CRLF vs LF). With LF line endings the sizes are 8,940 and 396 bytes.
 
 Both files print identical output for the same seed. This was checked by running both and comparing the results. The readable file is 9,060 bytes in its final form. The log starts at 9,191 because the early version I used to take user provided seed from `input()`; that statement was removed later, which is why the final readable file is smaller.
-
-```
-Start  ████████████████████████████████████████ 9,191
-Log 1  ████████████████████████████████████████ 9,110
-Log 2  ██████ 1,448
-Log 3  ██████ 1,381
-Log 4  ██████ 1,318
-Log 5  █████ 1,066
-Log 6  ████ 968
-Log 7  ████ 922
-Log 8  ████ 897
-Log 9  ███ 746
-Log 10 ███ 717
-Log 11 ███ 650
-Log 12 ██ 495
-Log 13 ██ 473
-Log 14 ██ 428
-Log 15 ██ 418
-Log 16 ██ 408
-```
-
 About a 22x reduction. The biggest drop was from logic reductions and simplifications, not tricks: building the grids at runtime (-7,662), dropping the intermediate `sample_list` (-151), and replacing the nested counting loops with `sum()` (-252).
 
 ---
@@ -82,39 +61,6 @@ This version is not cost-effective, but every step is separate, which makes it e
 
 ---
 
-## How I checked the outputs
-
-My main method was `check.py`, a script that runs the readable and golfed files and compares their outputs byte for byte. I ran it after every change, before measuring the size and writing the log entry, so a change that altered the output was caught straight away. While the seed was still read from `input()`, it compared several different seeds. After I hard-coded the seed (Log 12), it runs the same seed, alternating the two files over many runs to keep the timing fair, and reports the median time difference after 1,000 runs. `check.py` was written by an LLM, not by me. I ran it after every change and read its results.
-
-The runtime figures in the log came from timing scripts that report the median time over repeated runs, including Python startup: first the old `benchmark_gol.py`, later `check.py`.
-
----
-
-## Limitations
-
-- The golfed file is hard to read and hard to change. The readable file is the one to read.
-- The seed (0) and the number of generations (4) are fixed in both files.
-- I compared the outputs across several seeds while the seed was still an input, and over 1,000 runs of the fixed seed (0) after I hard-coded it. I haven't proved the two files are identical for every possible seed.
-
----
-
-## Use of LLMs
-
-The task allows LLMs for research while looking for ways to save bytes. So I decided to make the best of the opportunity by using them as follows:
-
-**What I did myself**
-- Designed the readable version and wrote both programs.
-- Chose each change in the golf log, implemented it myself, and then checked it with `check.py` before moving on.
-- Made the decisions recorded in the log: what to keep, what to drop, and when to stop.
-
-**Where LLMs helped**
-- **ChatGPT:** I pasted my code in and asked where bytes could be saved. Examples: the `sum()` over a generator in Log 5 and `x or y` in Log 7. For each suggestion I decided to try to understand and it then implemented it myself
-- **Claude:** Used it as a project partner by having it check outputs before check.py was made and also using it as a white board when coming up with ideas and refining them including some parts of this document (the format as well cause this is my first time writing a writeup for any of my projects)
-- **`check.py`:** the comparison and timing script which was written by an LLM. (I wanted to try writing it myself but ran into a couple of issues, mostly due to my lack of experience with system modules in Python.) The programs it tests are mine.
-- I did not paste LLM-generated code as the final result.
-
----
-
 ## What I learned
 
 **Logic first.** The vast majority of the savings came from changing the algorithm, not the syntax. The biggest single saving overall was creating the grids at runtime instead of storing them in the file, and that was a logical change. Reducing the number of `for` loops is another example. It was already on my mind when I wrote the readable version, but implementing it showed me how useful it is.
@@ -136,6 +82,23 @@ The task allows LLMs for research while looking for ways to save bytes. So I dec
 **Dead ends.** There weren't many, but a couple were interesting: assigning inside a list comprehension (a syntax error, because assignment is a statement), and stepping a `range` by 2 to skip the cell itself (it dropped a whole column of neighbours, and I caught it by comparing the outputs). Both are in the log.
 
 Overall, it was a fun experiment.
+
+---
+
+## Use of LLMs
+
+The task allows LLMs for research while looking for ways to save bytes. So I decided to make the best of the opportunity by using them as follows:
+
+**What I did myself**
+- Designed the readable version and wrote both programs.
+- Chose each change in the golf log, implemented it myself, and then checked it with `check.py` before moving on.
+- Made the decisions recorded in the log: what to keep, what to drop, and when to stop.
+
+**Where LLMs helped**
+- **ChatGPT:** I pasted my code in and asked where bytes could be saved. Examples: the `sum()` over a generator in Log 5 and `x or y` in Log 7. For each suggestion I decided to try to understand and it then implemented it myself
+- **Claude:** Used it as a project partner by having it check outputs before check.py was made and also using it as a white board when coming up with ideas and refining them including some parts of this document (the format as well cause this is my first time writing a writeup for any of my projects)
+- **`check.py`:** the comparison and timing script which was written by an LLM. (I wanted to try writing it myself but ran into a couple of issues, mostly due to my lack of experience with system modules in Python.) The programs it tests are mine.
+- I did not paste LLM-generated code as the final result.
 
 ---
 
