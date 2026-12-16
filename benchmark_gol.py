@@ -4,9 +4,9 @@ import subprocess
 import sys
 import time
 
-# Keep this file in the same folder as golfed.py and testing.py.
+# Keep this file in the same folder as life_golfed.py and testing.py.
 HERE = Path(__file__).resolve().parent
-FILES = ("golfed.py", "main.py")
+FILES = ("life_golfed.py", "life_readable.py")
 
 SEED = 1          # Change this to test a different seed.
 RUNS = 100      # Number of timed runs per program.
